@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON и DOM - Управление библиотекой книг</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: #f3f3f3;
+            cursor: pointer;
+            user-select: none;
+        }
+        th:hover {
+            background: #e3e3e3;
+        }
+        button {
+            cursor: pointer;
+            padding: 5px 10px;
+            margin: 0 2px;
+            border: 1px solid #999;
+            border-radius: 3px;
+            background: #f0f0f0;
+        }
+        button:hover {
+            background: #e0e0e0;
+        }
+        .controls {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .search-container {
+            flex: 1;
+            min-width: 200px;
+        }
+        .search-container input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        .count-container {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #f5f5f5;
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            white-space: nowrap;
+        }
+        .count-label {
+            color: #666;
+            font-size: 14px;
+        }
+        .count-badge {
+            font-weight: bold;
+            color: #4CAF50;
+            font-size: 18px;
+            min-width: 30px;
+            text-align: center;
+        }
+        .delete-all {
+            background: #f44336;
+            color: white;
+            border: none;
+        }
+        .delete-all:hover {
+            background: #da190b;
+        }
+        .export-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+        }
+        .export-btn:hover {
+            background: #0b7dda;
+        }
+        .reload-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+        }
+        .reload-btn:hover {
+            background: #45a049;
+        }
+        form {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: #f9f9f9;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        form button {
+            grid-column: span 2;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            font-weight: bold;
+        }
+        form button:hover {
+            background: #45a049;
+        }
+        input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            box-sizing: border-box;
+        }
+        .form-title {
+            grid-column: span 2;
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>📚 Управление библиотекой книг</h1>
+    
+    <div class="controls">
+        <button id="reload" class="reload-btn">🔄 Загрузить новые книги</button>
+        <button id="export" class="export-btn">📥 Экспорт в JSON</button>
+        <button id="clear-all" class="delete-all">🗑️ Очистить всё</button>
+        <div class="search-container">
+            <input type="text" id="search" placeholder="🔍 Поиск по названию или автору...">
+        </div>
+        <div class="count-container">
+            <span class="count-label">Всего книг:</span>
+            <span id="count" class="count-badge">0</span>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th data-sort="title">📖 Название ⬇️</th>
+                <th data-sort="author">✍️ Автор</th>
+                <th data-sort="genre">📑 Жанр</th>
+                <th data-sort="year">📅 Год</th>
+                <th data-sort="rating">⭐ Рейтинг</th>
+                <th>⚙️ Действия</th>
+            </tr>
+        </thead>
+        <tbody id="table-body">
+            <!-- Строки будут добавляться динамически -->
+        </tbody>
+    </table>
+
+    <h2>➕ Добавить / ✏️ Редактировать книгу</h2>
+    <form id="book-form">
+        <input type="hidden" id="book-id" name="id">
+        <input type="text" id="book-title" name="title" placeholder="Название книги" required>
+        <input type="text" id="book-author" name="author" placeholder="Автор" required>
+        <input type="text" id="book-genre" name="genre" placeholder="Жанр">
+        <input type="number" id="book-year" name="year" placeholder="Год издания">
+        <input type="number" id="book-rating" name="rating" placeholder="Рейтинг (1-5)" step="0.1" min="1" max="5">
+        <button type="submit">💾 Сохранить книгу</button>
+    </form>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
